@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagrama ER - UTEDE</title>
+    <style>
+      :root {
+        --primary: #1e3a8a;
+        --background: #f3f4f6;
+        --card-bg: #ffffff;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: var(--background);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      .mermaid {
+        width: 100%;
+        background: white;
+        display: flex;
+        justify-content: center;
+      }
+      .nav-buttons {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .btn {
+        padding: 10px 20px;
+        background: var(--primary);
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin: 5px;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2 style="text-align: center; color: #1e3a8a">
+        Diagrama Entidad-Relación UTEDE
+      </h2>
+
+      <pre class="mermaid">
+erDiagram
+    ROLES {
+        int id_rol PK
+        string nombre_rol
+    }
+    USUARIOS {
+        int id_usuario PK
+        int id_rol FK
+        string nombre_completo
+        string correo
+        string contrasena_hash
+    }
+    ESTUDIANTES {
+        int id_usuario PK
+        string matricula
+        string programa
+    }
+    PROFESORES {
+        int id_usuario PK
+        string departamento
+    }
+    MONITORES {
+        int id_usuario PK
+        int id_turno
+    }
+    RECURSOS {
+        int id_recurso PK
+        string id_placa
+        string marca
+        string estado
+        string tipo_recurso
+    }
+    EQUIPOS_PORTATILES {
+        int id_recurso PK
+        string modelo
+        string sistema_operativo
+    }
+    LABORATORIOS {
+        int id_recurso PK
+        int capacidad
+        string software
+        string ubicacion
+    }
+    RESERVAS {
+        int id_reserva PK
+        int id_usuario_solicita FK
+        int id_recurso FK
+        int id_monitor_aprueba FK
+        datetime fecha_inicio
+        datetime fecha_fin
+        string estado
+        string proposito
+    }
+    PRESTAMOS {
+        int id_prestamo PK
+        int id_reserva FK
+        int id_monitor_entrega FK
+        datetime hora_entrega
+        datetime hora_devolucion
+        string estado_recepcion
+    }
+    NOVEDADES {
+        int id_novedad PK
+        int id_recurso FK
+        int id_usuario_reporta FK
+        int id_prestamo FK
+        datetime fecha_reporte
+        string descripcion
+        string gravedad
+        string estado
+    }
+    SANCIONES {
+        int id_sancion PK
+        int id_usuario_estudiante FK
+        int id_prestamo FK
+        datetime fecha_inicio
+        datetime fecha_fin
+        string motivo
+        string estado
+    }
+
+    ROLES ||--o{ USUARIOS : "asigna"
+    USUARIOS ||--|| ESTUDIANTES : "es_un"
+    USUARIOS ||--|| PROFESORES : "es_un"
+    USUARIOS ||--|| MONITORES : "es_un"
+    RECURSOS ||--|| EQUIPOS_PORTATILES : "detalle_de"
+    RECURSOS ||--|| LABORATORIOS : "detalle_de"
+    USUARIOS ||--o{ RESERVAS : "solicita"
+    RECURSOS ||--o{ RESERVAS : "es_reservado"
+    MONITORES ||--o{ RESERVAS : "aprueba"
+    RESERVAS ||--o| PRESTAMOS : "se_convierte_en"
+    MONITORES ||--o{ PRESTAMOS : "gestiona_entrega"
+    PRESTAMOS ||--o{ NOVEDADES : "puede_generar"
+    RECURSOS ||--o{ NOVEDADES : "sufre"
+    USUARIOS ||--o{ NOVEDADES : "reporta"
+    ESTUDIANTES ||--o{ SANCIONES : "recibe"
+    PRESTAMOS ||--o{ SANCIONES : "causa"
+    </pre
+      >
+
+      <div class="nav-buttons">
+        <a href="#" class="btn">Volver</a>
+      </div>
+    </div>
+
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "base",
+        themeVariables: {
+          primaryColor: "#bbdefb",
+          lineColor: "#1e3a8a",
+        },
+      });
+    </script>
+  </body>
+</html>

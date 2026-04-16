@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Endpoints - UTEDE</title>
+    <style>
+      :root {
+        --primary: #1e3a8a;
+        --secondary: #3b82f6;
+        --background: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --code-bg: #1e1e1e;
+        --code-text: #dcdcaa;
+        --get-color: #10b981; /* Verde */
+        --post-color: #3b82f6; /* Azul */
+        --put-color: #f59e0b; /* Naranja */
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        max-width: 1000px;
+        width: 100%;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        background: var(--primary);
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin: 0 0 10px 0;
+      }
+
+      .endpoint-card {
+        background: var(--card-bg);
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 20px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+      }
+
+      .endpoint-header {
+        padding: 15px 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+      }
+
+      .method {
+        color: white;
+        font-weight: bold;
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        min-width: 60px;
+        text-align: center;
+      }
+
+      .method.get {
+        background-color: var(--get-color);
+      }
+      .method.post {
+        background-color: var(--post-color);
+      }
+      .method.put {
+        background-color: var(--put-color);
+      }
+
+      .url {
+        font-family: monospace;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #334155;
+      }
+
+      .description {
+        color: #64748b;
+        font-size: 0.95rem;
+        margin-left: auto;
+      }
+
+      .endpoint-body {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .endpoint-body {
+          grid-template-columns: 1fr;
+        }
+        .endpoint-header {
+          flex-wrap: wrap;
+        }
+        .description {
+          margin-left: 0;
+          width: 100%;
+        }
+      }
+
+      .code-block h4 {
+        margin: 0 0 10px 0;
+        font-size: 0.9rem;
+        color: var(--secondary);
+        text-transform: uppercase;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 15px;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.85rem;
+        margin: 0;
+        height: 100%;
+      }
+
+      .string {
+        color: #ce9178;
+      }
+      .number {
+        color: #b5cea8;
+      }
+      .key {
+        color: #9cdcfe;
+      }
+
+      .module-title {
+        color: var(--primary);
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 10px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: opacity 0.3s ease;
+        margin-top: 30px;
+        text-align: center;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Documentación API REST (v1)</h1>
+        <p>Contratos de Endpoints para el Frontend - Sistema UTEDE</p>
+      </header>
+
+      <h2 class="module-title">1. Autenticación y Usuarios</h2>
+
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="url">/api/v1/auth/login</span>
+          <span class="description"
+            >Autentica al usuario y devuelve un token JWT.</span
+          >
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block">
+            <h4>Request (Body)</h4>
+            <pre>{
+  <span class="key">"correo"</span>: <span class="string">"juan.perez@utede.edu.co"</span>,
+  <span class="key">"contrasena"</span>: <span class="string">"secreta123"</span>
+}</pre>
+          </div>
+          <div class="code-block">
+            <h4>Response (200 OK)</h4>
+            <pre>{
+  <span class="key">"access_token"</span>: <span class="string">"eyJhbGciOiJIUzI1NiIsIn..."</span>,
+  <span class="key">"token_type"</span>: <span class="string">"bearer"</span>,
+  <span class="key">"usuario"</span>: {
+    <span class="key">"id"</span>: <span class="number">1</span>,
+    <span class="key">"nombre"</span>: <span class="string">"Juan Pérez"</span>,
+    <span class="key">"rol"</span>: <span class="string">"Estudiante"</span>
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="module-title">2. Inventario y Recursos</h2>
+
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="url">/api/v1/recursos/disponibles</span>
+          <span class="description"
+            >Filtra equipos o laboratorios disponibles por fecha.</span
+          >
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block">
+            <h4>Request (Query Params)</h4>
+            <pre><span class="string">?tipo=Equipo&fecha_inicio=2026-04-10T08:00:00&fecha_fin=2026-04-10T12:00:00</span></pre>
+          </div>
+          <div class="code-block">
+            <h4>Response (200 OK)</h4>
+            <pre>[
+  {
+    <span class="key">"id_recurso"</span>: <span class="number">1</span>,
+    <span class="key">"id_placa"</span>: <span class="string">"PC-001"</span>,
+    <span class="key">"marca"</span>: <span class="string">"Dell"</span>,
+    <span class="key">"tipo_recurso"</span>: <span class="string">"Equipo"</span>
+  }
+]</pre>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="module-title">3. Gestión de Reservas</h2>
+
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="url">/api/v1/reservas</span>
+          <span class="description">Crea una nueva solicitud de reserva.</span>
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block">
+            <h4>Request (Body)</h4>
+            <pre>{
+  <span class="key">"id_recurso"</span>: <span class="number">1</span>,
+  <span class="key">"fecha_inicio"</span>: <span class="string">"2026-04-10T08:00:00"</span>,
+  <span class="key">"fecha_fin"</span>: <span class="string">"2026-04-10T12:00:00"</span>,
+  <span class="key">"proposito"</span>: <span class="string">"Clase de Programación"</span>
+}</pre>
+          </div>
+          <div class="code-block">
+            <h4>Response (201 Created)</h4>
+            <pre>{
+  <span class="key">"mensaje"</span>: <span class="string">"Reserva solicitada con éxito."</span>,
+  <span class="key">"id_reserva"</span>: <span class="number">105</span>,
+  <span class="key">"estado"</span>: <span class="string">"Pendiente"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method put">PUT</span>
+          <span class="url">/api/v1/reservas/{id_reserva}/estado</span>
+          <span class="description"
+            >El Monitor aprueba o rechaza una reserva.</span
+          >
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block">
+            <h4>Request (Body)</h4>
+            <pre>{
+  <span class="key">"nuevo_estado"</span>: <span class="string">"Aprobada"</span>,
+  <span class="key">"comentarios"</span>: <span class="string">"Aprobado para la clase."</span>
+}</pre>
+          </div>
+          <div class="code-block">
+            <h4>Response (200 OK)</h4>
+            <pre>{
+  <span class="key">"mensaje"</span>: <span class="string">"Estado de reserva actualizado."</span>,
+  <span class="key">"estado_actual"</span>: <span class="string">"Aprobada"</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="module-title">4. Préstamos físicos y Novedades</h2>
+
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="url">/api/v1/prestamos/{id_reserva}/devolver</span>
+          <span class="description"
+            >Registra la devolución física de un equipo/laboratorio.</span
+          >
+        </div>
+        <div class="endpoint-body">
+          <div class="code-block">
+            <h4>Request (Body)</h4>
+            <pre>{
+  <span class="key">"estado_recepcion"</span>: <span class="string">"Con Daños"</span>,
+  <span class="key">"reportar_novedad"</span>: <span class="key">true</span>,
+  <span class="key">"descripcion_novedad"</span>: <span class="string">"Pantalla rayada."</span>,
+  <span class="key">"gravedad_novedad"</span>: <span class="string">"Alta"</span>
+}</pre>
+          </div>
+          <div class="code-block">
+            <h4>Response (200 OK)</h4>
+            <pre>{
+  <span class="key">"mensaje"</span>: <span class="string">"Devolución registrada. Novedad creada."</span>,
+  <span class="key">"sancion_aplicada"</span>: <span class="key">true</span>,
+  <span class="key">"motivo_sancion"</span>: <span class="string">"Entrega con daños físicos."</span>
+}</pre>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center">
+        <a href="setup-backend-utede.html" class="btn"
+          >← Volver al Setup del Backend</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

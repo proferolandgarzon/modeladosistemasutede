@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infografía: Stack Tecnológico - UTEDE</title>
+    <style>
+      :root {
+        --react-blue: #61dafb;
+        --python-blue: #306998;
+        --python-yellow: #ffd43b;
+        --db-green: #336791;
+        --bg-color: #f8fafc;
+        --text-dark: #1e293b;
+        --text-light: #64748b;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .header h1 {
+        color: var(--python-blue);
+        font-size: 2.5rem;
+        margin: 0 0 10px 0;
+      }
+
+      .header p {
+        color: var(--text-light);
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* Contenedor principal de la infografía */
+      .infographic {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 800px;
+        width: 100%;
+      }
+
+      /* Estilo de las tarjetas (Capas) */
+      .layer {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        width: 100%;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        position: relative;
+        transition: transform 0.3s ease;
+      }
+
+      .layer:hover {
+        transform: translateY(-5px);
+      }
+
+      .layer-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      /* Grid interior para las tecnologías */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+      }
+
+      .tech-item {
+        background: #f1f5f9;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: 600;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .tech-item span {
+        font-size: 0.85rem;
+        color: var(--text-light);
+        font-weight: normal;
+      }
+
+      /* Colores específicos de la capa */
+      .layer.frontend {
+        border-top: 5px solid var(--react-blue);
+      }
+      .layer.backend {
+        border-top: 5px solid var(--python-yellow);
+      }
+      .layer.database {
+        border-top: 5px solid var(--db-green);
+      }
+      .layer.external {
+        border-top: 5px solid #94a3b8;
+      }
+
+      /* Conectores (Flechas) */
+      .connector {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: #cbd5e1;
+      }
+
+      .connector-line {
+        width: 4px;
+        height: 40px;
+        background: #cbd5e1;
+        border-radius: 2px;
+      }
+
+      .connector-arrow {
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-top: 15px solid #cbd5e1;
+      }
+
+      .connector-text {
+        background: #e2e8f0;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        color: var(--text-light);
+        font-weight: bold;
+        margin-bottom: -10px;
+        z-index: 1;
+      }
+
+      /* Botón de navegación */
+      .nav-buttons {
+        margin-top: 50px;
+      }
+      .btn {
+        display: inline-block;
+        background-color: var(--python-blue);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: opacity 0.3s ease;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+
+      @media (max-width: 600px) {
+        .tech-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Stack Tecnológico UTEDE</h1>
+      <p>
+        Estructura moderna, escalable y asíncrona para el Sistema de Gestión de
+        Recursos Informáticos.
+      </p>
+    </div>
+
+    <div class="infographic">
+      <div class="layer frontend">
+        <div class="layer-title">⚛️ Capa Cliente (Frontend)</div>
+        <div class="tech-grid">
+          <div class="tech-item">React.js<span>Librería UI Base</span></div>
+          <div class="tech-item">
+            Vite<span>Empaquetador Ultra-rápido</span>
+          </div>
+          <div class="tech-item">
+            Tailwind CSS<span>Diseño Responsive (PWA)</span>
+          </div>
+          <div class="tech-item">
+            React Query<span>Sincronización en Tiempo Real</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector">
+        <div class="connector-text">HTTP / JSON (API REST)</div>
+        <div class="connector-line"></div>
+        <div class="connector-arrow"></div>
+      </div>
+
+      <div class="layer backend">
+        <div class="layer-title">🐍 Capa Servidor (Backend)</div>
+        <div class="tech-grid">
+          <div class="tech-item">Python 3<span>Lenguaje Core</span></div>
+          <div class="tech-item">
+            FastAPI<span>Framework API REST (Ultra Rápido)</span>
+          </div>
+          <div class="tech-item">
+            Pydantic<span>Validación de Datos (DTOs)</span>
+          </div>
+          <div class="tech-item">
+            SQLAlchemy<span>ORM (Mapeo a Base de Datos)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector">
+        <div class="connector-text">
+          Lectura/Escritura & Tareas en Segundo Plano
+        </div>
+        <div class="connector-line"></div>
+        <div class="connector-arrow"></div>
+      </div>
+
+      <div class="layer database">
+        <div class="layer-title">🗄️ Capa de Datos y Background Jobs</div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            MySQL / PostgreSQL<span>Base de Datos Relacional (ACID)</span>
+          </div>
+          <div class="tech-item">
+            Redis<span>Base de Datos en Memoria (Bróker)</span>
+          </div>
+          <div class="tech-item">
+            Celery<span>Procesador de Tareas Asíncronas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector">
+        <div class="connector-text">Llamadas a Webhooks / SMTP</div>
+        <div class="connector-line"></div>
+        <div class="connector-arrow"></div>
+      </div>
+
+      <div class="layer external">
+        <div class="layer-title">🌐 Servicios Externos (Integraciones)</div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            WhatsApp API<span>Alertas de Devolución</span>
+          </div>
+          <div class="tech-item">
+            SendGrid / SES<span>Correos Institucionales</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <a href="c4-utede.html" class="btn">← Volver al Diagrama C4</a>
+    </div>
+  </body>
+</html>

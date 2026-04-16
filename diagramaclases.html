@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Clases Interactivo - UTEDE</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --background: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 { color: var(--primary); margin: 0; }
+        
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover { background-color: var(--secondary); }
+        .nav-buttons { text-align: center; margin-top: 20px; }
+    </style>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Diagrama de Clases UML (Mermaid.js)</h1>
+        <p>Sistema de Gestión de Recursos Informáticos - UTEDE</p>
+    </header>
+
+    <div class="mermaid">
+        classDiagram
+          class Usuario {
+            +int id
+            +String nombreCompleto
+            +String correoInstitucional
+            +String contrasena
+            +String rol
+            +login()
+            +logout()
+          }
+          
+          class Estudiante {
+            +String matricula
+            +String programaAcademico
+            +boolean tieneSancionActiva()
+          }
+          
+          class Profesor {
+            +String departamento
+          }
+
+          class Monitor {
+            +int idTurno
+            +gestionarReservas()
+          }
+          
+          class Recurso {
+            +String idPlaca
+            +String marca
+            +String estadoActual
+            +cambiarEstado()
+          }
+          
+          class EquipoPortatil {
+            +String modelo
+            +String sistemaOperativo
+          }
+          
+          class Laboratorio {
+            +int capacidadMaxima
+            +String softwareInstalado
+            +String ubicacion
+          }
+          
+          class Reserva {
+            +int idReserva
+            +DateTime fechaInicio
+            +DateTime fechaFin
+            +String estado
+            +String proposito
+            +aprobar()
+            +rechazar()
+            +cancelar()
+          }
+          
+          class Prestamo {
+            +int idPrestamo
+            +DateTime horaEntregaFisica
+            +DateTime horaDevolucion
+            +String estadoRecepcion
+            +registrarEntrega()
+            +registrarDevolucion()
+          }
+          
+          class Novedad {
+            +int idNovedad
+            +DateTime fechaReporte
+            +String descripcion
+            +String nivelGravedad
+            +String estadoReparacion
+            +actualizarEstado()
+          }
+          
+          class Sancion {
+            +int idSancion
+            +DateTime fechaInicio
+            +DateTime fechaFin
+            +String motivo
+            +String estado
+            +aplicarSancion()
+            +levantarSancion()
+          }
+
+          %% Herencias
+          Usuario <|-- Estudiante
+          Usuario <|-- Profesor
+          Usuario <|-- Monitor
+          Recurso <|-- EquipoPortatil
+          Recurso <|-- Laboratorio
+
+          %% Asociaciones con sintaxis limpia
+          Usuario "1" --> "*" Reserva : solicita
+          Monitor "1" --> "*" Reserva : gestiona
+          Recurso "1" --> "*" Reserva : reservado
+          Reserva "1" --> "1" Prestamo : materializa
+          Prestamo "1" --> "*" Novedad : genera
+          Recurso "1" --> "*" Novedad : presenta
+          Estudiante "1" --> "*" Sancion : recibe
+    </div>
+
+    <div class="nav-buttons">
+        <a href="backlog-uted

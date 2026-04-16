@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Backlog & Criterios de Aceptación - UTEDE</title>
+    <style>
+      :root {
+        --primary: #1e3a8a; /* Azul Universidad */
+        --secondary: #3b82f6;
+        --background: #f3f4f6;
+        --card-bg: #ffffff;
+        --text-main: #1f2937;
+        --text-muted: #6b7280;
+        --border: #e5e7eb;
+        --priority-high: #fee2e2;
+        --priority-high-text: #b91c1c;
+        --priority-med: #fef3c7;
+        --priority-med-text: #b45309;
+        --priority-low: #d1fae5;
+        --priority-low-text: #047857;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      header {
+        background-color: var(--primary);
+        color: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 10px 0;
+      }
+      h2.epic-title {
+        color: var(--primary);
+        border-bottom: 2px solid var(--secondary);
+        padding-bottom: 10px;
+        margin-top: 40px;
+      }
+
+      .story-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .story-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .story-id {
+        font-weight: bold;
+        color: var(--secondary);
+        font-size: 1.2em;
+      }
+
+      .badges {
+        display: flex;
+        gap: 10px;
+      }
+
+      .badge {
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 600;
+      }
+
+      .priority-Alta {
+        background: var(--priority-high);
+        color: var(--priority-high-text);
+      }
+      .priority-Media {
+        background: var(--priority-med);
+        color: var(--priority-med-text);
+      }
+      .priority-Baja {
+        background: var(--priority-low);
+        color: var(--priority-low-text);
+      }
+
+      .ac-list {
+        list-style-type: none;
+        padding: 0;
+      }
+
+      .ac-list li {
+        position: relative;
+        padding-left: 30px;
+        margin-bottom: 10px;
+        color: var(--text-muted);
+      }
+
+      .ac-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--secondary);
+        font-weight: bold;
+      }
+
+      @media (max-width: 600px) {
+        .story-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Criterios de Aceptación - UTEDE</h1>
+        <p>Sistema de Gestión de Recursos Informáticos</p>
+        <button
+          class="btn"
+          onclick="window.location.href = 'diagramacasosuso.html'"
+        >
+          Ver Casos de Uso
+        </button>
+      </header>
+
+      <h2 class="epic-title">1. Épica: Autenticación y Perfiles de Usuario</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU01 - Inicio de Sesión</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 1</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El sistema debe permitir el ingreso únicamente con correos de
+            dominio institucional (@utede.edu.co).
+          </li>
+          <li>
+            Si las credenciales son incorrectas, debe mostrar un mensaje de
+            error genérico (ej. "Usuario o contraseña inválidos").
+          </li>
+          <li>
+            El sistema debe bloquear la cuenta temporalmente (15 min) después de
+            5 intentos fallidos.
+          </li>
+          <li>
+            Al iniciar sesión, el sistema debe redirigir al usuario al módulo
+            correspondiente según su rol.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU02 - Interfaz Multiplataforma</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 1</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            La interfaz debe adaptarse correctamente a pantallas de escritorio
+            (min 1024px), tablets (768px) y móviles (320px).
+          </li>
+          <li>
+            En versión móvil, el menú principal debe colapsar en un icono de
+            "hamburguesa".
+          </li>
+          <li>
+            Los botones de acción (ej. "Reservar") deben ser lo suficientemente
+            grandes para ser presionados táctilmente en móviles.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU03 - Gestión de Roles</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 1</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El Administrador debe poder visualizar una lista de todos los
+            usuarios registrados.
+          </li>
+          <li>
+            El Administrador debe poder asignar, modificar o revocar roles
+            (Estudiante, Profesor, Monitor, Infraestructura, Decanatura).
+          </li>
+          <li>
+            Un usuario con rol "Estudiante" no debe ver los menús de reportes de
+            Decanatura ni de inventario de Infraestructura.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">2. Épica: Gestión de Reservas y Asignaciones</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU04 - Calendario de Disponibilidad</span>
+          <div class="badges">
+            <span class="badge priority-Media">Prioridad: Media</span>
+            <span class="badge">Sprint 3</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El calendario debe mostrar bloques de tiempo por horas o medias
+            horas.
+          </li>
+          <li>
+            Los horarios ya reservados o bloqueados por mantenimiento deben
+            aparecer en color gris y no ser clickeables.
+          </li>
+          <li>
+            Debe incluir filtros para ver disponibilidad por tipo de recurso
+            (ej. "Solo Laboratorios", "Solo Portátiles").
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU05 - Reserva de Laboratorios</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 2</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>Solo los Profesores pueden solicitar laboratorios.</li>
+          <li>
+            El formulario debe exigir fecha, hora de inicio, hora de fin y
+            propósito de la clase.
+          </li>
+          <li>
+            El sistema no debe permitir reservas en fechas y horas que ya hayan
+            pasado.
+          </li>
+          <li>
+            El sistema no debe permitir cruces de horario para el mismo
+            laboratorio.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU06 - Reserva de Equipos</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 2</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            Los estudiantes solo pueden reservar un (1) equipo de cómputo
+            portátil a la vez.
+          </li>
+          <li>
+            La duración máxima de reserva de un equipo no puede exceder las 4
+            horas por día.
+          </li>
+          <li>
+            El estudiante debe aceptar unos términos y condiciones de cuidado
+            del equipo antes de finalizar la reserva.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU07 - Aprobación de Reservas</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 2</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El Monitor debe ver un listado de solicitudes en estado "Pendiente".
+          </li>
+          <li>
+            Al rechazar una reserva, el sistema debe exigir un comentario
+            justificando el rechazo.
+          </li>
+          <li>Al aprobar la reserva, el estado debe cambiar a "Confirmada".</li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">3. Épica: Préstamos, Entregas y Trazabilidad</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU08 - Registro de Entrega</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 3</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El Monitor debe poder buscar la reserva confirmada mediante el
+            número de ID del usuario.
+          </li>
+          <li>
+            Al hacer clic en "Entregar", el sistema debe registrar la fecha y
+            hora exacta del sistema.
+          </li>
+          <li>El estado del equipo/laboratorio debe pasar a "En Uso".</li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU09 - Registro de Devolución</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 3</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>El Monitor debe registrar la hora exacta de recepción.</li>
+          <li>
+            El sistema debe obligar a seleccionar el estado del equipo al
+            recibirlo (Óptimo, Con Daños, Incompleto).
+          </li>
+          <li>
+            Si se marca "Con Daños", el sistema debe abrir automáticamente el
+            flujo de reporte de novedad (HU11).
+          </li>
+          <li>
+            El recurso debe cambiar su estado a "Disponible" si se entrega en
+            estado Óptimo.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU10 - Gestión de Sanciones</span>
+          <div class="badges">
+            <span class="badge priority-Baja">Prioridad: Baja</span>
+            <span class="badge">Sprint 5</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            Si la devolución supera el límite de tiempo establecido, el sistema
+            debe generar una alerta.
+          </li>
+          <li>
+            El sistema debe cambiar el estado del estudiante a "Sancionado" por
+            72 horas de forma automática.
+          </li>
+          <li>
+            Un usuario con estado "Sancionado" no podrá realizar nuevas reservas
+            (HU06).
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">4. Épica: Reporte de Novedades y Mantenimiento</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU11 - Reporte de Novedad</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta</span>
+            <span class="badge">Sprint 4</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El formulario de reporte debe permitir adjuntar hasta 2 fotografías
+            del daño (JPG/PNG, máx. 5MB c/u).
+          </li>
+          <li>Debe incluir una descripción en texto libre del incidente.</li>
+          <li>
+            Debe vincular automáticamente la novedad al ID del activo afectado y
+            a la reserva actual.
+          </li>
+        </ul>
+      </div>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id"
+            >HU12 y HU13 - Gestión y Bloqueo por Mantenimiento</span
+          >
+          <div class="badges">
+            <span class="badge priority-Media">Prioridad: Media</span>
+            <span class="badge">Sprint 4</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            Infraestructura debe poder cambiar el estado de la novedad a:
+            "Recibida", "En reparación", "Resuelta".
+          </li>
+          <li>
+            Mientras un equipo esté "En reparación", su estado en el inventario
+            debe ser "No Disponible".
+          </li>
+          <li>
+            El calendario no debe permitir reservas para equipos con estado "No
+            Disponible".
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">5. Épica: Inventario e Historial de Uso</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU14 y HU15 - Inventario e Historial</span>
+          <div class="badges">
+            <span class="badge priority-Alta">Prioridad: Alta/Media</span>
+            <span class="badge">Sprint 1 y 5</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            La creación de un activo debe incluir campos obligatorios: ID Placa
+            Institucional, Marca, Modelo y Tipo (Laboratorio o Equipo).
+          </li>
+          <li>
+            La tabla de historial de un activo debe mostrar una lista
+            cronológica con las columnas: Fecha, Usuario, Acción
+            (Préstamo/Mantenimiento) y Observaciones.
+          </li>
+          <li>
+            Debe existir un botón para exportar este historial en formato CSV.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">6. Épica: Notificaciones Multicanal</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU16, HU17 y HU18 - Correos y WhatsApp</span>
+          <div class="badges">
+            <span class="badge priority-Media">Prioridad: Media/Baja</span>
+            <span class="badge">Sprint 5 y 6</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            Los correos deben enviarse de forma asíncrona para no bloquear la
+            interfaz del usuario.
+          </li>
+          <li>
+            Los mensajes de WhatsApp deben usar una plantilla preaprobada (API)
+            y solo enviarse a números con formato válido (+57...).
+          </li>
+          <li>
+            El sistema debe enviar la alerta de WhatsApp exactamente 15 minutos
+            antes de la finalización de la reserva activa.
+          </li>
+          <li>
+            Las novedades marcadas como "Críticas" en el formulario enviarán un
+            SMS/WhatsApp automático al coordinador de infraestructura.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="epic-title">7. Épica: Reportes y Analítica</h2>
+
+      <div class="story-card">
+        <div class="story-header">
+          <span class="story-id">HU19 y HU20 - Dashboard y Reportes</span>
+          <div class="badges">
+            <span class="badge priority-Baja">Prioridad: Baja</span>
+            <span class="badge">Sprint 7</span>
+          </div>
+        </div>
+        <ul class="ac-list">
+          <li>
+            El Dashboard debe mostrar un gráfico de torta con los equipos en
+            estado "En uso", "Disponibles" y "En mantenimiento".
+          </li>
+          <li>
+            Debe mostrar un gráfico de barras con los 5 laboratorios más
+            reservados del mes.
+          </li>
+          <li>
+            El botón de exportación debe generar un PDF con membrete
+            institucional y la fecha de generación del reporte.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

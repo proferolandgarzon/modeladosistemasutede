@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagrama C4 Arquitectura - UTEDE</title>
+    <style>
+      :root {
+        --primary: #1e3a8a;
+        --secondary: #3b82f6;
+        --background: #f3f4f6;
+        --card-bg: #ffffff;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: var(--background);
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .mermaid {
+        background: white;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow-x: auto;
+        text-align: center;
+        /* Ocultamos el texto crudo hasta que Mermaid lo procese */
+        display: block;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        margin: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header style="text-align: center; margin-bottom: 20px">
+        <h1 style="color: var(--primary)">
+          Diagrama de Arquitectura (Modelo C4)
+        </h1>
+        <p>Arquitectura Limpia - Sistema UTEDE</p>
+      </header>
+
+      <pre class="mermaid">
+flowchart TD
+    %% Estilos C4
+    classDef person fill:#08427b,stroke:#052e56,color:#ffffff,stroke-width:2px
+    classDef container fill:#438dd5,stroke:#2b5a8c,color:#ffffff,stroke-width:2px
+    classDef component fill:#85bbf0,stroke:#2b5a8c,color:#000000,stroke-width:1px
+    classDef database fill:#2b5a8c,stroke:#163656,color:#ffffff,stroke-width:2px
+    classDef external fill:#999999,stroke:#666666,color:#ffffff,stroke-width:2px
+    classDef boundary fill:none,stroke:#444444,stroke-width:2px,stroke-dasharray: 5 5
+
+    User((Usuarios: Estudiantes / Profesores)):::person
+
+    subgraph UTEDE [Sistema de Gestion UTEDE]
+        direction TB
+        Front[Frontend Web SPA]:::container
+        
+        subgraph Backend [Backend API REST]
+            direction TB
+            API[Capa API]:::component
+            App[Capa de Aplicacion]:::component
+            Dom[Capa de Dominio]:::component
+            Infra[Capa de Infraestructura]:::component
+            
+            API --> App
+            App --> Dom
+            Infra -.-> App
+            Infra -.-> Dom
+        end
+
+        DB[(Base de Datos SQL)]:::database
+    end
+
+    WhatsApp[WhatsApp API]:::external
+    Email[Servidor SMTP]:::external
+
+    User --> Front
+    Front --> API
+    Infra --> DB
+    Infra --> WhatsApp
+    Infra --> Email
+
+    class UTEDE,Backend boundary
+    </pre
+      >
+
+      <div style="text-align: center; margin-top: 20px">
+        <a href="#" class="btn">Volver al Backlog</a>
+        <a href="#" class="btn" style="background-color: #6b7280"
+          >Ver Diagrama ER</a
+        >
+      </div>
+    </div>
+
+    <script type="module">
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+
+      // Configuramos Mermaid
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "default",
+        securityLevel: "loose",
+        flowchart: { useMaxWidth: true, htmlLabels: true },
+      });
+
+      // Forzamos el re-renderizado por si el navegador bloquea el inicio automático
+      window.addEventListener("load", () => {
+        mermaid.contentLoaded();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estructura y Setup del Backend - UTEDE</title>
+    <style>
+      :root {
+        --primary: #1e3a8a;
+        --secondary: #3b82f6;
+        --background: #f8fafc;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --code-bg: #1e1e1e;
+        --code-text: #d4d4d4;
+        --folder-color: #fbbf24;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--background);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin: 0;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        max-width: 1000px;
+        width: 100%;
+        background: var(--card-bg);
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: 20px;
+      }
+
+      h1 {
+        color: var(--primary);
+        margin: 0 0 10px 0;
+      }
+      h2 {
+        color: var(--secondary);
+        margin-top: 40px;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 10px;
+      }
+
+      .step {
+        margin-bottom: 30px;
+      }
+
+      .step-title {
+        font-weight: bold;
+        font-size: 1.2rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .step-title span {
+        background-color: var(--primary);
+        color: white;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 1rem;
+      }
+
+      /* Estilos para bloques de código y terminal */
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 15px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: "Courier New", Courier, monospace;
+        font-size: 0.9rem;
+        margin: 10px 0;
+      }
+
+      /* Estructura de carpetas */
+      .tree {
+        background-color: #f1f5f9;
+        padding: 20px;
+        border-radius: 8px;
+        font-family: "Courier New", Courier, monospace;
+        color: #334155;
+        line-height: 1.5;
+        border: 1px solid #cbd5e1;
+        white-space: pre;
+        overflow-x: auto;
+      }
+
+      .tree b {
+        color: var(--primary);
+      }
+      .tree .comment {
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      .tree .icon {
+        color: var(--folder-color);
+      }
+
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+
+      .plugin-box {
+        background-color: #e0f2fe;
+        border-left: 4px solid var(--secondary);
+        padding: 15px;
+        border-radius: 0 8px 8px 0;
+        margin: 15px 0;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--primary);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: opacity 0.3s ease;
+        margin-top: 30px;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Setup del Backend (FastAPI + Python)</h1>
+        <p>Tutorial paso a paso y Arquitectura de Carpetas - Sistema UTEDE</p>
+      </header>
+
+      <h2>Fase 1: Preparación de Visual Studio Code</h2>
+
+      <div class="step">
+        <div class="step-title">
+          <span>1</span> Instalar Extensiones Obligatorias en VS Code
+        </div>
+        <p>
+          Abre Visual Studio Code, ve a la pestaña de Extensiones (Ctrl+Shift+X)
+          y busca e instala las siguientes:
+        </p>
+        <div class="plugin-box">
+          <ul>
+            <li>
+              <strong>Python (de Microsoft):</strong> Soporte base para el
+              lenguaje.
+            </li>
+            <li>
+              <strong>Pylance (de Microsoft):</strong> Autocompletado
+              inteligente y análisis de código.
+            </li>
+            <li>
+              <strong>Black Formatter:</strong> Para que el código se formatee
+              automáticamente al guardar y mantenga un estándar limpio.
+            </li>
+            <li>
+              <strong>SQLite Viewer o MySQL (opcional):</strong> Para ver la
+              base de datos directamente desde el editor.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Fase 2: Creación del Proyecto y Entorno Virtual</h2>
+
+      <div class="step">
+        <div class="step-title"><span>2</span> Crear la carpeta base</div>
+        <p>
+          Abre la terminal de tu computadora y ejecuta los siguientes comandos
+          para crear la carpeta y abrirla en VS Code:
+        </p>
+        <pre>
+mkdir utede-backend
+cd utede-backend
+code .</pre
+        >
+      </div>
+
+      <div class="step">
+        <div class="step-title"><span>3</span> Crear el Entorno Virtual</div>
+        <p>
+          El entorno virtual aísla las librerías de este proyecto para que no
+          interfieran con otros proyectos de tu computadora. Abre la terminal
+          integrada en VS Code (Ctrl+Ñ) y ejecuta:
+        </p>
+        <pre>python -m venv venv</pre>
+        <p><strong>Activar el entorno:</strong></p>
+        <ul>
+          <li>En Windows: <code>venv\Scripts\activate</code></li>
+          <li>En Mac/Linux: <code>source venv/bin/activate</code></li>
+        </ul>
+        <p>
+          <em
+            >Sabrás que funcionó porque aparecerá un (venv) al inicio de tu
+            línea de comandos.</em
+          >
+        </p>
+      </div>
+
+      <div class="step">
+        <div class="step-title">
+          <span>4</span> Instalar las Librerías Clave
+        </div>
+        <p>
+          Con el entorno activado, instala el stack tecnológico que definimos
+          previamente:
+        </p>
+        <pre>
+pip install fastapi uvicorn sqlalchemy pymysql pydantic python-dotenv celery redis</pre
+        >
+        <p>
+          Guarda estas dependencias en un archivo para que otros desarrolladores
+          puedan instalarlas fácilmente:
+        </p>
+        <pre>pip freeze > requirements.txt</pre>
+      </div>
+
+      <h2>Fase 3: Estructura de Carpetas (Clean Architecture)</h2>
+
+      <div class="step">
+        <div class="step-title">
+          <span>5</span> Crear el Árbol de Directorios
+        </div>
+        <p>
+          Esta es la estructura exacta que el equipo debe crear. Separa
+          estrictamente las responsabilidades según el modelo C4 y la
+          Arquitectura Limpia.
+        </p>
+
+        <div class="tree">
+          <b>utede-backend/</b>
+          ├── <span class="icon">📁</span> <b>src/</b>
+          <span class="comment"># Código fuente principal</span> │ ├──
+          <span class="icon">📁</span> <b>domain/</b>
+          <span class="comment"
+            ># Capa 1: El Corazón (Sin dependencias externas)</span
+          >
+          │ │ ├── <span class="icon">📁</span> entities/
+          <span class="comment"># Clases puras (Reserva, Usuario)</span> │ │ └──
+          <span class="icon">📁</span> exceptions/
+          <span class="comment"
+            ># Errores de negocio (Ej. EstudianteSancionado)</span
+          >
+          │ │ │ ├── <span class="icon">📁</span> <b>application/</b>
+          <span class="comment"># Capa 2: Casos de Uso</span> │ │ ├──
+          <span class="icon">📁</span> use_cases/
+          <span class="comment"
+            ># Lógica de orquestación (crear_reserva.py)</span
+          >
+          │ │ └── <span class="icon">📁</span> interfaces/
+          <span class="comment"># Contratos (IRepository, INotificador)</span> │
+          │ │ ├── <span class="icon">📁</span> <b>infrastructure/</b>
+          <span class="comment"># Capa 3: El Mundo Exterior</span> │ │ ├──
+          <span class="icon">📁</span> database/
+          <span class="comment"># Todo lo relacionado a SQL</span> │ │ │ ├──
+          <span class="icon">📁</span> models/
+          <span class="comment"># Tablas de SQLAlchemy (Mapeo ORM)</span> │ │ │
+          └── <span class="icon">📁</span> repositories/
+          <span class="comment"
+            ># Queries reales a la DB (Implementa interfaces)</span
+          >
+          │ │ └── <span class="icon">📁</span> services/
+          <span class="comment"
+            ># Conexión a Twilio(WhatsApp), SMTP, Celery</span
+          >
+          │ │ │ └── <span class="icon">📁</span> <b>api/</b>
+          <span class="comment"># Capa 4: Presentación (FastAPI)</span> │ ├──
+          <span class="icon">📁</span> routes/
+          <span class="comment"># Endpoints (rutas HTTP: GET, POST)</span> │ ├──
+          <span class="icon">📁</span> schemas/
+          <span class="comment"
+            ># Pydantic DTOs (Validación de JSON entrante/saliente)</span
+          >
+          │ └── 📄 dependencies.py
+          <span class="comment"
+            ># Inyección de dependencias (Une las capas)</span
+          >
+          │ ├── <span class="icon">📁</span> <b>tests/</b>
+          <span class="comment"># Pruebas unitarias y de integración</span> ├──
+          📄 .env
+          <span class="comment"
+            ># Variables de entorno (Credenciales DB, API Keys)</span
+          >
+          ├── 📄 .gitignore
+          <span class="comment"># Ignorar venv y .env en Git</span> ├── 📄
+          requirements.txt
+          <span class="comment"># Lista de librerías instaladas</span> └── 📄
+          <b>main.py</b>
+          <span class="comment"
+            ># Archivo de arranque del servidor Uvicorn/FastAPI</span
+          >
+        </div>
+      </div>
+
+      <div style="text-align: center">
+        <a href="infografia-stack-utede.html" class="btn"
+          >← Volver a la Infografía del Stack</a
+        >
+      </div>
+    </div>
+  </body>
+</html>

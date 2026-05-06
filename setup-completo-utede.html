@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Completo: Fullstack UTEDE</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --react-color: #0ea5e9;
+            --python-color: #eab308;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 { color: var(--primary); margin: 0; font-size: 2.5rem; }
+        .subtitle { color: #64748b; font-size: 1.2rem; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .react-title { color: var(--react-color); border-bottom-color: var(--react-color); }
+        .python-title { color: #ca8a04; border-bottom-color: var(--python-color); }
+
+        .step-card {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .step-card.react-step { border-left-color: var(--react-color); }
+        .step-card.python-step { border-left-color: var(--python-color); }
+
+        .step-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-card h3 span {
+            background: var(--primary);
+            color: white;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            margin: 10px 0;
+        }
+
+        .tree {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+        }
+
+        .tree b { color: var(--primary); }
+        .tree .comment { color: #94a3b8; font-style: italic; }
+        
+        .note {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+              /* Botón de navegación */
+      .nav-buttons {
+        margin-top: 50px;
+      }
+      .btn {
+        display: inline-block;
+        background-color: var(--python-blue);
+        color: rgb(6, 19, 249);
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: opacity 0.3s ease;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Guía de Setup: Proyecto UTEDE</h1>
+        <p class="subtitle">Manual paso a paso para configurar el entorno Fullstack (React + FastAPI)</p>
+    </header>
+
+    <div class="note">
+        <strong>Estructura Base:</strong> Crea una carpeta principal en tu computadora llamada <code>proyecto-utede</code>. Abre esta carpeta en Visual Studio Code. Dentro de ella, crearemos dos subcarpetas independientes: una para el frontend y otra para el backend.
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN BACKEND (PYTHON)
+         ========================================== -->
+    <h2 class="section-title python-title">⚙️ Fase 1: Setup del Backend (Python / FastAPI)</h2>
+
+    <div class="step-card python-step">
+        <h3><span>1</span> Crear el entorno e instalar dependencias</h3>
+        <p>Abre la terminal en VS Code y ejecuta los siguientes comandos para crear la carpeta, inicializar el entorno virtual (venv) e instalar el stack completo.</p>
+        <pre>
+mkdir backend
+cd backend
+python -m venv venv
+
+# Activar el entorno (Windows):
+venv\Scripts\activate
+# Activar el entorno (Mac/Linux):
+source venv/bin/activate
+
+# Instalar librerías
+pip install fastapi uvicorn sqlalchemy pymysql python-dotenv pydantic cryptography</pre>
+    </div>
+
+    <div class="step-card python-step">
+        <h3><span>2</span> Estructura de Carpetas (Clean Architecture)</h3>
+        <p>Dentro de la carpeta <code>backend</code>, crea la siguiente estructura organizativa:</p>
+        <pre class="tree">
+<b>backend/</b>
+├── <b>venv/</b>                 <span class="comment"># Entorno virtual (generado automáticamente)</span>
+├── <b>src/</b>                  <span class="comment"># Código fuente principal</span>
+│   ├── <b>domain/</b>           <span class="comment"># Capa de Dominio (Entidades y reglas puras)</span>
+│   │   └── models.py
+│   ├── <b>application/</b>      <span class="comment"># Capa de Aplicación (Casos de uso)</span>
+│   │   └── services.py
+│   ├── <b>infrastructure/</b>   <span class="comment"># Capa de Datos (SQLAlchemy y MySQL)</span>
+│   │   ├── database.py   <span class="comment"># Conexión a Azure MySQL</span>
+│   │   └── repository.py <span class="comment"># Consultas CRUD</span>
+│   └── <b>api/</b>              <span class="comment"># Capa de Presentación Backend</span>
+│       ├── routes.py     <span class="comment"># Endpoints FastAPI (@app.get)</span>
+│       └── schemas.py    <span class="comment"># DTOs de Pydantic</span>
+├── .env                  <span class="comment"># Variables de entorno (Credenciales de DB)</span>
+├── .gitignore            <span class="comment"># Ignorar venv y .env en Git</span>
+└── main.py               <span class="comment"># Archivo de arranque (Uvicorn)</span></pre>
+    </div>
+
+    <!-- ==========================================
+         SECCIÓN FRONTEND (REACT)
+         ========================================== -->
+    <h2 class="section-title react-title">🖥️ Fase 2: Setup del Frontend (React / Vite)</h2>
+
+    <div class="step-card react-step">
+        <h3><span>1</span> Crear el proyecto con Vite</h3>
+        <p>Abre una <strong>nueva terminal</strong> en VS Code (asegúrate de estar en la carpeta raíz <code>proyecto-utede</code>, no dentro de backend) y ejecuta:</p>
+        <pre>
+# Crear el proyecto React usando Vite
+npm create vite@latest frontend -- --template react
+
+# Entrar a la carpeta e instalar dependencias base
+cd frontend
+npm install
+
+# Instalar librerías clave de nuestra arquitectura
+npm install axios react-router-dom @tanstack/react-query</pre>
+    </div>
+
+    <div class="step-card react-step">
+        <h3><span>2</span> Instalar Tailwind CSS (Diseño)</h3>
+        <p>Tailwind nos permitirá hacer la interfaz responsive rápidamente. En la misma terminal de <code>frontend</code> ejecuta:</p>
+        <pre>
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p</pre>
+    </div>
+
+    <div class="step-card react-step">
+        <h3><span>3</span> Estructura de Carpetas (Arquitectura Frontend)</h3>
+        <p>Borra los archivos de ejemplo que trae Vite en la carpeta <code>src</code> y organiza tu código así:</p>
+        <pre class="tree">
+<b>frontend/</b>
+├── <b>node_modules/</b>         <span class="comment"># Dependencias de npm</span>
+├── <b>public/</b>               <span class="comment"># Imágenes e iconos estáticos</span>
+├── <b>src/</b>                  <span class="comment"># Código fuente principal</span>
+│   ├── <b>api/</b>              <span class="comment"># Capa 1: Servicios (Llamadas a FastAPI con Axios)</span>
+│   │   └── axios.js      <span class="comment"># Configuración base de Axios interceptors</span>
+│   ├── <b>hooks/</b>            <span class="comment"># Capa 2: Estado (React Query mutations/queries)</span>
+│   │   └── useEquipos.js
+│   ├── <b>pages/</b>            <span class="comment"># Capa 3: Vistas completas (Ej. Dashboard.jsx)</span>
+│   ├── <b>components/</b>       <span class="comment"># Capa 4: UI reutilizable (Botones, Modales, Tablas)</span>
+│   ├── <b>utils/</b>            <span class="comment"># Funciones de ayuda (Ej. formatearFecha.js)</span>
+│   ├── App.jsx           <span class="comment"># Enrutador principal (React Router)</span>
+│   └── main.jsx          <span class="comment"># Punto de entrada de React</span>
+├── index.html            <span class="comment"># Plantilla HTML principal</span>
+├── tailwind.config.js    <span class="comment"># Configuración de colores corporativos de UTEDE</span>
+└── package.json          <span class="comment"># Scripts y lista de dependencias</span></pre>
+    </div>
+
+    <!-- ==========================================
+         CÓMO CORRER EL PROYECTO
+         ========================================== -->
+    <h2 class="section-title">🚀 Fase 3: Ejecución en Paralelo</h2>
+    
+    <div class="step-card">
+        <p>Para trabajar en el proyecto, necesitas mantener dos terminales abiertas en VS Code:</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+            <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <h4 style="margin-top: 0; color: #ca8a04;">Terminal 1: Backend</h4>
+                <code>cd backend</code><br>
+                <code>venv\Scripts\activate</code><br>
+                <code>uvicorn main:app --reload</code>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0;">Corre en: <strong>http://localhost:8000</strong></p>
+            </div>
+            
+            <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <h4 style="margin-top: 0; color: var(--react-color);">Terminal 2: Frontend</h4>
+                <code>cd frontend</code><br>
+                <code>npm run dev</code>
+                <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 0;">Corre en: <strong>http://localhost:5173</strong></p>
+            </div>
+        </div>
+
+        <p style="font-size: 0.9rem; margin-top: 20px;"><strong>Aviso Importante (CORS):</strong> Recuerda que FastAPI bloqueará por defecto las peticiones que vengan del puerto 5173. Debes configurar <code>CORSMiddleware</code> en tu archivo <code>main.py</code> para permitir que el Frontend se comunique con el Backend localmente.</p>
+    </div>
+
+</div>
+    <div class="nav-buttons">
+      <a href="index.html" class="btn">← Volver al Inicio</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macro Arquitectura Cliente-Servidor - UTEDE</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --react-color: #61dafb;
+            --python-color: #f59e0b;
+            --mysql-color: #6366f1;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 { color: var(--primary); margin: 0 0 10px 0; }
+        .subtitle { color: #64748b; font-size: 1.1rem; }
+
+        /* Contenedor de Macro Arquitectura */
+        .macro-architecture {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .macro-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .macro-box h2 { margin-top: 0; font-size: 1.4rem; }
+        .macro-box p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* Colores de las Cajas Macro */
+        .box-frontend { background-color: #e0f2fe; border-top: 6px solid var(--react-color); }
+        .box-backend { background-color: #fef3c7; border-top: 6px solid var(--python-color); }
+        .box-database { background-color: #e0e7ff; border-top: 6px solid var(--mysql-color); }
+
+        /* Micro Arquitectura dentro del Backend */
+        .micro-layers {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.6);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        .micro-layer {
+            background: white;
+            padding: 8px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            border-left: 3px solid var(--python-color);
+            font-weight: 600;
+        }
+        .micro-layer:last-child { margin-bottom: 0; }
+
+        /* Flechas de conexión */
+        .arrow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .arrow {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        @media (max-width: 850px) {
+            .macro-architecture { flex-direction: column; }
+            .arrow-container { transform: rotate(90deg); margin: 10px 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>El Panorama Completo (Cliente-Servidor)</h1>
+        <p class="subtitle">Cómo encaja el Frontend con las capas del Backend</p>
+    </header>
+
+    <div class="macro-architecture">
+        
+        <!-- 1. FRONTEND -->
+        <div class="macro-box box-frontend">
+            <h2>🖥️ El Cliente (Frontend)</h2>
+            <p><strong>La Verdadera Capa de Presentación</strong></p>
+            <p style="color: #64748b; font-size: 0.85rem; margin-top: 10px;">Aplicación React (SPA/PWA)</p>
+            <div style="margin-top: 15px; text-align: left; font-size: 0.85rem;">
+                ✔️ Dibuja la Interfaz (UI)<br>
+                ✔️ Captura clics y textos<br>
+                ✔️ Muestra errores al usuario
+            </div>
+        </div>
+
+        <!-- FLECHA HTTP -->
+        <div class="arrow-container">
+            <span>Internet (HTTP/JSON)</span>
+            <span class="arrow">⇄</span>
+        </div>
+
+        <!-- 2. BACKEND -->
+        <div class="macro-box box-backend">
+            <h2>⚙️ El Servidor (Backend)</h2>
+            <p><strong>El Motor de Reglas (FastAPI)</strong></p>
+            
+            <!-- Aquí mostramos que el backend tiene sus propias capas internas -->
+            <div class="micro-layers">
+                <div style="margin-bottom: 8px; color: #b45309; text-align: center;"><strong>Capas Internas del Backend:</strong></div>
+                <div class="micro-layer">1. Controladores (Reciben el JSON)</div>
+                <div class="micro-layer">2. Servicios (Lógica y Reglas)</div>
+                <div class="micro-layer">3. Repositorios (Traducen a SQL)</div>
+            </div>
+        </div>
+
+        <!-- FLECHA SQL -->
+        <div class="arrow-container">
+            <span>Red Segura (TCP/IP)</span>
+            <span class="arrow">⇄</span>
+        </div>
+
+        <!-- 3. BASE DE DATOS -->
+        <div class="macro-box box-database">
+            <h2>🗄️ Base de Datos</h2>
+            <p><strong>Capa de Almacenamiento</strong></p>
+            <p style="color: #64748b; font-size: 0.85rem; margin-top: 10px;">MySQL en Azure</p>
+            <div style="margin-top: 15px; text-align: left; font-size: 0.85rem;">
+                ✔️ Guarda las tablas relacionales<br>
+                ✔️ Mantiene la integridad de datos
+            </div>
+        </div>
+
+    </div>
+
+    <div style="background: #f1f5f9; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+        <h3 style="margin-top: 0; color: var(--primary);">💡 Explicación para Estudiantes:</h3>
+        <p style="margin-bottom: 0;">Imaginen un restaurante. <strong>El Frontend (React)</strong> es el mesero que les entrega el menú interactivo y toma su orden. <strong>El Backend (Python)</strong> es la cocina completa, dividida en estaciones (Controladores que reciben la comanda, Servicios que preparan la comida, Repositorios que buscan los ingredientes). Y finalmente, <strong>la Base de Datos (MySQL)</strong> es la despensa gigante y segura donde se guardan todos los ingredientes.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

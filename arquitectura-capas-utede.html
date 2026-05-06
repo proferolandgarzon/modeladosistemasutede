@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura en Capas - UTEDE</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --layer-api: #10b981;    /* Verde */
+            --layer-logic: #f59e0b;  /* Naranja */
+            --layer-data: #ef4444;   /* Rojo */
+            --layer-db: #6366f1;     /* Indigo */
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 20px;
+        }
+
+        h1 { color: var(--primary); margin: 0 0 10px 0; }
+        .subtitle { color: #64748b; font-size: 1.1rem; }
+
+        /* Contenedor Visual de Capas */
+        .layers-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+            align-items: center;
+        }
+
+        .layer-box {
+            width: 80%;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        /* Flechas entre capas */
+        .layer-box::after {
+            content: '⬇⬆';
+            position: absolute;
+            bottom: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #94a3b8;
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+        .layer-box:last-child::after { content: ''; }
+
+        .layer-box.api { background-color: var(--layer-api); }
+        .layer-box.logic { background-color: var(--layer-logic); }
+        .layer-box.data { background-color: var(--layer-data); }
+        .layer-box.db { background-color: var(--layer-db); width: 60%; border-radius: 50% / 20px; } /* Forma de cilindro básico */
+
+        /* Detalles de cada capa */
+        .layer-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .detail-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 5px solid;
+        }
+
+        .detail-card h3 { margin-top: 0; display: flex; align-items: center; gap: 10px;}
+        .detail-card.api { border-left-color: var(--layer-api); }
+        .detail-card.logic { border-left-color: var(--layer-logic); }
+        .detail-card.data { border-left-color: var(--layer-data); }
+        .detail-card.db { border-left-color: var(--layer-db); }
+
+        .tech-pill {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: opacity 0.3s ease;
+            margin-top: 30px;
+            text-align: center;
+        }
+        .btn:hover { opacity: 0.9; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Arquitectura en Capas (N-Tier)</h1>
+        <p class="subtitle">Modelo de aprendizaje guiado para el Backend en Python y MySQL</p>
+    </header>
+
+    <!-- Representación visual de las capas -->
+    <div class="layers-visual">
+        <div class="layer-box api">1. Capa de Presentación (API REST)</div>
+        <div class="layer-box logic">2. Capa de Lógica de Negocio (Servicios)</div>
+        <div class="layer-box data">3. Capa de Acceso a Datos (Repositorios)</div>
+        <div class="layer-box db">4. Base de Datos (MySQL)</div>
+    </div>
+
+    <!-- Explicación detallada para estudiantes -->
+    <div class="layer-details">
+        
+        <div class="detail-card api">
+            <h3 style="color: var(--layer-api);">1. Capa de Presentación (Controladores)</h3>
+            <p><strong>¿Qué hace?</strong> Es la recepcionista del sistema. Recibe las peticiones de React (Internet), revisa que los datos tengan la forma correcta, se los pasa a la Capa de Negocio, y finalmente devuelve una respuesta HTTP (ej. 200 OK o 400 Bad Request).</p>
+            <p><strong>Regla de oro:</strong> ¡Aquí NO va lógica de negocio ni consultas a la base de datos!</p>
+            <div>
+                <span class="tech-pill">FastAPI (Rutas @app.get)</span>
+                <span class="tech-pill">Pydantic (Validación de JSON)</span>
+            </div>
+        </div>
+
+        <div class="detail-card logic">
+            <h3 style="color: var(--layer-logic);">2. Capa de Lógica de Negocio (Servicios)</h3>
+            <p><strong>¿Qué hace?</strong> Es el cerebro de la universidad. Aquí se programan las reglas: <em>"Un estudiante sancionado no puede reservar"</em> o <em>"La fecha de fin debe ser mayor a la de inicio"</em>. Pide información a la capa de datos, toma decisiones y devuelve el resultado a la API.</p>
+            <p><strong>Regla de oro:</strong> Esta capa sabe qué hacer, pero no sabe cómo conectarse a Internet ni cómo hablar el lenguaje de MySQL.</p>
+            <div>
+                <span class="tech-pill">Python Puro (Clases y Funciones)</span>
+                <span class="tech-pill">Manejo de Excepciones (raise HTTPException)</span>
+            </div>
+        </div>
+
+        <div class="detail-card data">
+            <h3 style="color: var(--layer-data);">3. Capa de Acceso a Datos (Persistencia)</h3>
+            <p><strong>¿Qué hace?</strong> Es el archivero. Su único trabajo es ir a la base de datos, guardar información, buscarla o borrarla. Traduce los objetos de Python a tablas relacionales.</p>
+            <p><strong>Regla de oro:</strong> Esta capa no toma decisiones (no sabe si un estudiante está castigado o no), solo obedece las órdenes de lectura/escritura de la Capa de Negocio.</p>
+            <div>
+                <span class="tech-pill">SQLAlchemy (ORM)</span>
+                <span class="tech-pill">PyMySQL (Driver de conexión)</span>
+            </div>
+        </div>
+
+        <div class="detail-card db">
+            <h3 style="color: var(--layer-db);">4. Base de Datos (Infraestructura)</h3>
+            <p><strong>¿Qué hace?</strong> Es el disco duro del sistema. Almacena la información de manera persistente, estructurada y segura en la nube de Azure.</p>
+            <div>
+                <span class="tech-pill">MySQL (Azure Database)</span>
+                <span class="tech-pill">Tablas Relacionales (DDL/DML)</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align: center;">
+        <a href="index.html" class="btn">← Volver al Inicio</a>
+    </div>
+</div>
+
+</body>
+</html>
